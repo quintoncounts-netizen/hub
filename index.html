@@ -284,7 +284,7 @@
         <span class="card-icon">🎤</span>
         <div class="card-text">
           <span class="card-title">Art VS Life</span>
-          <span class="card-sub">Community arts platform · Starr Bar, Bushwick · Monthly open mic + karaoke</span>
+          <span class="card-sub">Community arts platform · Starr Bar, Bushwick · Open mic + karaoke<span id="next-show"></span></span>
         </div>
       </div>
       <span class="arrow">→</span>
@@ -305,7 +305,7 @@
   <!-- Production -->
   <span class="section-label">Production</span>
   <div class="links-group">
-    <a href="mailto:artvslifepodcast@gmail.com" class="link-card">
+    <a href="mailto:wolfsetproductions@gmail.com" class="link-card">
       <div class="card-left">
         <span class="card-icon">🔊</span>
         <div class="card-text">
@@ -335,12 +335,12 @@
   <!-- Connect -->
   <span class="section-label">Connect</span>
   <div class="links-group">
-    <a href="https://instagram.com/artvslifenyc" target="_blank" class="link-card">
+    <a href="https://www.instagram.com/quecee115/" target="_blank" class="link-card">
       <div class="card-left">
         <span class="card-icon">📷</span>
         <div class="card-text">
           <span class="card-title">Instagram</span>
-          <span class="card-sub">@artvslifenyc</span>
+          <span class="card-sub">@quecee115</span>
         </div>
       </div>
       <span class="arrow">→</span>
@@ -363,5 +363,15 @@
   </footer>
 
 </div>
+<script>
+  // Same show dates as the Art VS Life page (quintoncounts-netizen/avl). Past dates drop off on their own.
+  const shows = ['2027-01-04', '2027-01-18', '2027-02-01', '2027-02-15', '2027-03-01', '2027-03-15', '2027-03-29'];
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const next = shows.find(d => d >= today);
+  if (next) {
+    document.getElementById('next-show').textContent = ' · Next: ' +
+      new Date(next + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+</script>
 </body>
 </html>
